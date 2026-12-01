@@ -10,7 +10,7 @@
 
 **Forsiden til fjorten små spil.**
 
-Statisk forside med links til spillene (`axolotltables/`, `clockmaster/`, `clockmastereasy/`, `countthedice/`, `danskebyer/`, `easysolitaire/`, `fridatal/`, `huskemester/`, `kombimester/`, `languagefriends/`, `numbertowers/`,
+Statisk forside med links til spillene (`axolotltables/`, `clockmaster/`, `clockmastereasy/`, `countthedice/`, `danskebyer/`, `easysolitaire/`, `fridatal/`, `huskemester/`, `julegaveregn/`, `kombimester/`, `languagefriends/`, `numbertowers/`,
 `numbertrainer/`, `stavemester/`, `whoisbiggest/`). Ingen build. Spillene ligger som undermapper af
 KidsGames og deployes af deres egne repos.
 

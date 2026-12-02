@@ -8,7 +8,7 @@
 
 ![Børnenes Spil: forsiden til de små spil](images/banner.png)
 
-**Forsiden til fjorten små spil.**
+**Forsiden til femten små spil.**
 
 Statisk forside med links til spillene (`axolotltables/`, `clockmaster/`, `clockmastereasy/`, `countthedice/`, `danskebyer/`, `easysolitaire/`, `fridatal/`, `huskemester/`, `julegaveregn/`, `kombimester/`, `languagefriends/`, `numbertowers/`,
 `numbertrainer/`, `stavemester/`, `whoisbiggest/`). Ingen build. Spillene ligger som undermapper af

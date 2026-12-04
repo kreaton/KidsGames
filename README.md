@@ -26,6 +26,10 @@ Hvert spil bygger sig selv og lægger sig i sin egen mappe i `gh-pages` (via dep
 `PAGES_DEPLOY_KEY`). Opsætningen af deploy-nøglen laves én gang med
 `_ToolsAndScripts/scripts/Setup-KidsGamesDeploy.ps1`.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
+
 ## License & Authorship
 
 This project is distributed under the terms of the [MIT License](LICENSE).

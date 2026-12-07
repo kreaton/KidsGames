@@ -201,6 +201,25 @@ button:disabled { cursor: default; }
 
 .question strong { color: var(--purple); font-weight: 700; }
 
+.modes {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.mode-btn {
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: transform .1s, box-shadow .1s, background .2s;
+}
+
+.mode-btn:active { transform: translateY(0.25rem); box-shadow: var(--shadow-pressed); }
+.mode-btn.active { color: #fff; background: var(--purple); }
+
 .cards {
     display: grid;
     grid-template-columns: 1fr 1fr;

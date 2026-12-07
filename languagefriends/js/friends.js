@@ -117,6 +117,27 @@ window.friends = {
         this._keys = null;
     },
 
+    // Keys 1–9 in the game pick a picture; → and Enter are the ➜ (next) button (sent as 0). Ignored while the Check language pane listens to the keys.
+    listenGameKeys(dotnet) {
+        this.unlistenGameKeys();
+        this._gameKeys = e => {
+            if (this._keys || e.altKey || e.ctrlKey || e.metaKey) return;
+            const tag = e.target?.tagName;
+            if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+            const n = /^[1-9]$/.test(e.key) ? +e.key
+                : /^(Digit|Numpad)[1-9]$/.test(e.code) ? +e.code.slice(-1)
+                : e.key === "ArrowRight" || (e.key === "Enter" && tag !== "BUTTON" && tag !== "A") ? 0 : -1;
+            if (n < 0) return;
+            e.preventDefault();
+            dotnet.invokeMethodAsync("GameKey", n);
+        };
+        document.addEventListener("keydown", this._gameKeys);
+    },
+    unlistenGameKeys() {
+        if (this._gameKeys) document.removeEventListener("keydown", this._gameKeys);
+        this._gameKeys = null;
+    },
+
     load(key) {
         try { return localStorage.getItem(key); } catch { return null; }
     },

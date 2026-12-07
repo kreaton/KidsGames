@@ -82,6 +82,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
     display: inline-flex; align-items: center; justify-content: center;
     box-shadow: 0 .25rem 0 rgba(43, 35, 64, .18), 0 .5rem 1rem -.5rem rgba(43, 35, 64, .35);
 }
+.back-btn { color: #2b2340; text-shadow: none; }
 .round-btn:active, .back-btn:active { transform: translateY(.2rem); box-shadow: var(--shadow-pressed); }
 
 .pair-btn {
@@ -211,10 +212,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .level-stars { font-size: 1.1rem; letter-spacing: .05rem; }
 .level-icons { font-size: 1.2rem; }
 .level-name { font-weight: 700; font-size: 1rem; }
+.difficulties .level-btn { min-width: 7rem; }
+.diff-pics { display: grid; grid-template-columns: repeat(3, .55rem); gap: .15rem; height: 1.85rem; align-content: center; }
+.diff-pics i { width: .55rem; height: .55rem; border-radius: .15rem; background: var(--green, #37b24d); }
 
 .modes {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     width: 100%; max-width: 50rem;
 }
@@ -231,6 +235,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .mode-letters { background: linear-gradient(180deg, #ff8787, #f03e3e); }
 .mode-words { background: linear-gradient(180deg, #69db7c, #37b24d); }
 .mode-numbers { background: linear-gradient(180deg, #9775fa, #7048e8); }
+.mode-count { background: linear-gradient(180deg, #4dabf7, #1c7ed6); }
 .mode-sample {
     font-size: 2.6rem; font-weight: 700; white-space: nowrap;
     text-shadow: 0 .15rem 0 rgba(0, 0, 0, .15);
@@ -254,8 +259,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 }
 .dots li.now { background: #fff; box-shadow: 0 0 0 3px var(--yellow); animation: pulse 1s ease-in-out infinite alternate; }
 .dots li.done { background: var(--green); }
+.dots li.skip { background: rgba(43, 35, 64, .25); }
 .dots li.star { background: none; }
 .dots li.star::before { content: "⭐"; }
+.dots.many { flex-wrap: wrap; gap: .3rem; }
+.dots.many li { width: .9rem; height: .9rem; font-size: .75rem; }
+.tile-key {
+    position: absolute; top: .35rem; left: .35rem;
+    width: 1.55rem; height: 1.55rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    box-shadow: 0 .1rem .25rem rgba(43, 35, 64, .25);
+    font-size: .95rem; font-weight: 700; line-height: 1;
+    color: #2b2340;
+}
 
 .stage {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
@@ -293,6 +310,29 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .say-btn.none { opacity: .4; filter: grayscale(1); }
 
 /* ---------- The board ---------- */
+
+.next-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+.next-row .pick-hint { grid-column: 2; }
+.next-row .next-btn { grid-column: 3; justify-self: end; }
+.pick-hint {
+    padding: .45rem 1.1rem;
+    background: rgba(255, 255, 255, .85);
+    border-radius: 999px;
+    box-shadow: var(--shadow-small);
+    color: #2b2340; font-size: 1.1rem; font-weight: 700; text-align: center;
+}
+/* Touch screens have no number keys, so the hint is left out there. */
+@media (hover: none) and (pointer: coarse) { .pick-hint { display: none; } }
+.next-btn {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 5.5rem; height: 3.6rem; padding: 0 1.4rem;
+    font-size: 2rem; font-weight: 700; color: #fff;
+    background: linear-gradient(180deg, #4dabf7, #1c7ed6);
+    border-radius: 1.8rem;
+    box-shadow: 0 .4rem 0 rgba(43, 35, 64, .25);
+}
+.next-btn:hover { transform: translateY(-2px); }
+.next-btn:active { transform: translateY(.3rem); box-shadow: var(--shadow-pressed); }
 
 .board {
     display: grid;
@@ -434,6 +474,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 
 /* ---------- Small screens ---------- */
 
+@media (max-width: 900px) {
+    .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 720px) {
     .page { padding: .6rem .7rem .5rem; }
     .logo { min-width: 0; text-align: left; }
@@ -461,6 +505,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
     .kid-grid { grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr)); gap: .6rem; }
     .kid-card .kid { width: 5.5rem; height: 6rem; }
     .modes { grid-template-columns: 1fr; }
+    .difficulties .level-btn { min-width: 0; }
     .mode-btn { flex-direction: row; justify-content: space-between; padding: .7rem 1rem; }
     .mode-sample { font-size: 1.8rem; }
     .stage { min-height: 9rem; }

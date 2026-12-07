@@ -8,5 +8,5 @@ share or collect them as an audio dataset, and do not use them to train, fine-tu
 or improve any text-to-speech or voice model.
 
 <language>/alphabet/A01.mp3 ...   each letter of alphabets.csv, in order
-<language>/numbers/N01.mp3 ...    the numbers 1-10
+<language>/numbers/N01.mp3 ...    the numbers 1-30 (spoken as digits)
 <language>/dictionary/D001.mp3 .. the picture words of dictionary.csv

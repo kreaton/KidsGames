@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Parachute Jumper</title>
+    <!-- GitHub Pages serves the app from /KidsGames/parachutejumper/; deploy.yml rewrites this line on publish. -->
+    <base href="/KidsGames/parachutejumper/" />
+
+    <!-- Home screen / iOS pinning -->
+    <meta name="theme-color" content="#14223d" />
+    <meta name="description" content="A parachute game: read the wind, jump out of the plane at the right spot and steer for the red centre of the drop zone, clear of the forest and the mountain." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Parachute" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link href="_framework/dotnet.iiyoba0w97.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-uhdTRJb/lpw29vEXv7nj5OjHnDj4XOomJ8N+xPRnQas=" />
+    <link rel="stylesheet" href="css/app.css?v=555a5f32" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.iiyoba0w97.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.iiyoba0w97.js": "sha256-uhdTRJb/lpw29vEXv7nj5OjHnDj4XOomJ8N+xPRnQas=",
+    "./_framework/dotnet.js": "sha256-uhdTRJb/lpw29vEXv7nj5OjHnDj4XOomJ8N+xPRnQas=",
+    "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="boot">
+            <p>Parachute Jumper</p>
+            <div></div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        <span id="error-text">An unhandled error has occurred.</span>
+        <a href="." class="reload" id="error-reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="js/sounds.js?v=555a5f32"></script>
+    <script src="js/parachute.js?v=555a5f32"></script>
+    <script src="_framework/blazor.webassembly.sqtsbfbg9z.js"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "af490dcc88f447bdbceb485b8e3f8e55"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

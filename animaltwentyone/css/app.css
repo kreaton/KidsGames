@@ -152,6 +152,7 @@ h2 { font-size: 1.15rem; }
 /* A big face when the round is over. The text says the same, so screen readers skip it (older Safari uses the first content). */
 [data-mood="win"] .message::before { content: "😄"; content: "😄" / ""; }
 [data-mood="lose"] .message::before { content: "😢"; content: "😢" / ""; }
+[data-mood="tie"] .message::before { content: "😐"; content: "😐" / ""; }
 .message::before { flex: none; font-size: 3.4rem; line-height: 1; font-weight: normal; }
 [data-mood="win"] #player-hand .card { animation: hop .5s ease-in-out 3; }
 @keyframes hop { 50% { transform: translateY(-14px); } }

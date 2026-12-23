@@ -11,9 +11,8 @@
 **Forsiden til sytten små spil.**
 
 Statisk forside med links til spillene (`animaltwentyone/`, `axolotltables/`, `clockmaster/`, `clockmastereasy/`, `countthedice/`, `danskebyer/`, `easysolitaire/`, `fridatal/`, `huskemester/`, `julegaveregn/`, `kombimester/`, `languagefriends/`, `numbertowers/`,
-`numbertrainer/`, `stavemester/`, `whoisbiggest/`). Ingen build. Spillene ligger som undermapper af
-KidsGames og deployes af deres egne repos. Undtagelsen er [ParachuteJumper](https://github.com/kreaton/ParachuteJumper),
-der har sit eget websted, som forsiden linker til.
+`numbertrainer/`, `parachutejumper/`, `stavemester/`, `whoisbiggest/`). Ingen build. Spillene ligger som undermapper af
+KidsGames og deployes af deres egne repos.
 
 **GitHub Pages:** <https://kreaton.github.io/KidsGames/> med spillene i `/KidsGames/<spil>/`
 

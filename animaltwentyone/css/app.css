@@ -134,9 +134,11 @@ h2 { font-size: 1.15rem; }
 .total strong { font-size: 1.6rem; }
 
 .message {
-  display: grid;
-  place-items: center;
-  min-height: 4.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 4.4rem;
   padding: 6px 16px;
   border-radius: 18px;
   background: var(--panel);
@@ -147,6 +149,10 @@ h2 { font-size: 1.15rem; }
 }
 [data-mood="win"] .message { background: #ffd84d; color: #3b2c00; }
 [data-mood="lose"] .message { background: #dfe5f5; color: #2b3558; }
+/* A big face when the round is over. The text says the same, so screen readers skip it (older Safari uses the first content). */
+[data-mood="win"] .message::before { content: "😄"; content: "😄" / ""; }
+[data-mood="lose"] .message::before { content: "😢"; content: "😢" / ""; }
+.message::before { flex: none; font-size: 3.4rem; line-height: 1; font-weight: normal; }
 [data-mood="win"] #player-hand .card { animation: hop .5s ease-in-out 3; }
 @keyframes hop { 50% { transform: translateY(-14px); } }
 

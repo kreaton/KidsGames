@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="da" data-mode="easy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dyre 21</title>
+  <meta name="description" content="Kortspil for børn: Læg tallene på dyrekortene sammen, og kom så tæt på 21 som du kan – men ikke over! Med en svær udgave for voksne.">
+  <!-- Served from the animaltwentyone/ folder of the KidsGames site; this relative base works there and locally. -->
+  <base href="animaltwentyone">
+
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1d6b49">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dyre 21">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap">
+  <link href="_framework/dotnet.f8dcwpt7hz.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-AX5D2KngYrSZD0hciTXbCKqOq1rfaixqpVBunx6d5Ps=" />
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.f8dcwpt7hz.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.f8dcwpt7hz.js": "sha256-AX5D2KngYrSZD0hciTXbCKqOq1rfaixqpVBunx6d5Ps=",
+    "./_framework/dotnet.js": "sha256-AX5D2KngYrSZD0hciTXbCKqOq1rfaixqpVBunx6d5Ps=",
+    "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE="
+  }
+}</script>
+</head>
+<body>
+  <div class="game">
+    <header class="top">
+      <h1 data-text="title"></h1>
+      <div class="tools">
+        <div class="switch" role="group" data-label="language">
+          <button type="button" data-lang="da" lang="da">Dansk</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div>
+        <button type="button" class="round-button" id="sound"></button>
+        <button type="button" class="round-button" id="help" data-label="rulesTitle">?</button>
+        <a class="kg-home" href="../" data-label="allGames"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-6h4v6h4.5V9.5" /></svg><span class="kg-text" data-text="allGames"></span></a>
+      </div>
+    </header>
+
+    <div class="switch modes" role="group" data-label="level">
+      <button type="button" data-mode-choice="easy"><span aria-hidden="true">🐼</span> <span data-text="easy"></span></button>
+      <button type="button" data-mode-choice="hard"><span aria-hidden="true">♠</span> <span data-text="hard"></span></button>
+    </div>
+
+    <main class="table">
+      <section class="seat" aria-labelledby="dealer-name">
+        <div class="seat-head">
+          <h2 id="dealer-name"><span aria-hidden="true">🤖</span> <span data-text="dealer"></span></h2>
+          <p class="wins"><span data-text="wins"></span> <strong id="dealer-wins">0</strong></p>
+        </div>
+        <div class="hand" id="dealer-hand"></div>
+        <p class="total" id="dealer-total"></p>
+      </section>
+
+      <p class="message" id="message" role="status"></p>
+
+      <section class="seat" aria-labelledby="player-name">
+        <div class="seat-head">
+          <h2 id="player-name"><span aria-hidden="true">⭐</span> <span data-text="player"></span></h2>
+          <p class="wins"><span data-text="wins"></span> <strong id="player-wins">0</strong></p>
+        </div>
+        <div class="hand" id="player-hand"></div>
+        <p class="total" id="player-total"></p>
+      </section>
+    </main>
+
+    <div class="actions">
+      <button type="button" class="big go" id="deal" data-text="deal"></button>
+      <button type="button" class="big go" id="hit" data-text="hit" hidden></button>
+      <button type="button" class="big stop" id="stand" data-text="stand" hidden></button>
+    </div>
+
+    <button type="button" class="reset" id="reset" data-text="reset"></button>
+
+    <footer class="credits"><span data-text="madeWithLove"></span> <a href="https://github.com/kreaton" target="_blank" rel="noopener">(c) 2026 Per Hejndorf, Kreaton</a> · <a href="https://www.buymeacoffee.com/phejndorf" target="_blank" rel="noopener" class="coffee"><img src="bmc-logo.svg" alt=""><span data-text="coffee"></span></a> – <span id="build"></span></footer>
+  </div>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title" data-text="rulesTitle"></h2>
+    <ul id="rules-list"></ul>
+    <form method="dialog"><button class="big go" data-text="close"></button></form>
+  </dialog>
+
+  <!-- "Alle spil" button (in the top bar), back to the KidsGames front page (../). Needed when the
+       front page is pinned as an app or the browser is in full screen, where there is no back button.
+       On narrow screens only the house icon shows. -->
+    <style>
+        .kg-home {
+            display: inline-flex; align-items: center; justify-content: center; gap: .4rem; flex: none;
+            min-width: 2.9rem; height: 2.9rem; padding: 0 1rem; box-sizing: border-box; border-radius: 999px;
+            background: #fff; color: #2b2340; text-decoration: none; white-space: nowrap;
+            font: 700 1.1rem/1 "Fredoka", system-ui, sans-serif;
+            box-shadow: 0 .25rem 0 rgba(43, 35, 64, .18), 0 .5rem 1rem -.5rem rgba(43, 35, 64, .35);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .kg-home:active { transform: translateY(.2rem); box-shadow: 0 .05rem 0 rgba(43, 35, 64, .18); }
+        .kg-home:focus-visible { outline: 3px solid #4dabf7; outline-offset: 2px; }
+        .kg-home svg { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 720px) {
+            .kg-home { padding: 0; width: 2.9rem; }
+            .kg-text { display: none; }
+        }
+    </style>
+
+  <!-- js/app.js starts Blazor itself, so that the page is ready before .NET has loaded. -->
+  <script src="_framework/blazor.webassembly.sqtsbfbg9z.js" autostart="false"></script>
+  <script type="module" src="js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "af490dcc88f447bdbceb485b8e3f8e55"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

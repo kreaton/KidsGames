@@ -1,0 +1,198 @@
+/* Hard mode is a green card table. Easy mode has the same green on top and deep blue below. */
+:root {
+  --felt: radial-gradient(circle at 50% 40%, #1d6b49, #0c3d28 85%);
+  --ink: #23344d;       /* On panels. */
+  --page-ink: #fff;     /* Straight on the background. */
+  --panel: #ffffffd9;
+  --page: var(--felt) 0 0 / 100% 55% no-repeat fixed, linear-gradient(#17569f, #0b2f66) fixed;
+  --go: #1f7a3d;
+  --go-edge: #145428;
+  --stop: #c2352b;
+  --stop-edge: #8a211a;
+  --card: clamp(88px, 27vw, 132px);
+  --font: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Comic Sans MS", "Trebuchet MS", sans-serif;
+}
+
+:root[data-mode="hard"] {
+  --ink: #f4efe2;
+  --page-ink: #f4efe2;
+  --panel: #0a3a26cc;
+  --page: var(--felt) fixed;
+  --go: #d9a92e;
+  --go-edge: #96731a;
+  --stop: #8f1d2c;
+  --stop-edge: #5c0f1a;
+  --font: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--page-ink);
+  font: 1.05rem/1.35 var(--font);
+}
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+
+.game {
+  max-width: 760px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+h1 { font-size: 1.5rem; white-space: nowrap; }
+[data-mode="easy"] h1 {
+  color: #ffd84d;
+  font: 400 clamp(2.6rem, 9vw, 3.6rem)/1.05 "Titan One", var(--font);
+  letter-spacing: .02em;
+  -webkit-text-stroke: 8px #7a2e0b;
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 #0005;
+}
+.tools { display: flex; align-items: center; gap: 6px; }
+
+.switch { display: flex; padding: 3px; border-radius: 99px; background: var(--panel); color: var(--ink); }
+.switch button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-size: .92rem;
+}
+.switch [aria-pressed="true"] { background: var(--ink); color: #fff; }
+[data-mode="hard"] .switch [aria-pressed="true"] { color: #0c3d28; }
+.modes button { flex: 1; min-height: 42px; font-size: 1rem; }
+
+.round-button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.table { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+
+.seat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+h2 { font-size: 1.15rem; }
+.wins { padding: 2px 4px 2px 14px; border-radius: 99px; background: var(--panel); color: var(--ink); font-size: .95rem; }
+.wins strong {
+  display: inline-block;
+  min-width: 34px;
+  margin-left: 4px;
+  font-size: 1.35rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards sit side by side, and overlap only when there isn't room. */
+.hand {
+  --count: 0;
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--card) * 1.4);
+}
+.hand:empty::before, .hand:empty::after {
+  content: "";
+  width: var(--card);
+  margin: 0 4px;
+  border: 3px dashed currentColor;
+  border-radius: 14px;
+  opacity: .25;
+}
+.card { flex: none; width: var(--card); perspective: 700px; animation: arrive .25s ease-out; }
+.card + .card {
+  margin-left: min(8px, calc((100cqw - var(--count) * var(--card)) / max(1, var(--count) - 1)));
+  transition: margin .2s;
+}
+.flipper { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .4s; }
+.face-up .flipper { transform: rotateY(180deg); }
+.front, .back { position: absolute; inset: 0; backface-visibility: hidden; filter: drop-shadow(0 2px 3px #0005); }
+.front { transform: rotateY(180deg); }
+.card svg { display: block; width: 100%; height: 100%; }
+.card .number { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 900; }
+.card .index { font-family: Georgia, "Times New Roman", serif; font-weight: bold; }
+
+@keyframes arrive { from { transform: translateY(-40px) scale(.9); opacity: 0; } }
+
+.total { min-height: 2.2rem; margin-top: 4px; text-align: center; font-size: 1.15rem; }
+.total strong { font-size: 1.6rem; }
+
+.message {
+  display: grid;
+  place-items: center;
+  min-height: 4.2rem;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+[data-mood="win"] .message { background: #ffd84d; color: #3b2c00; }
+[data-mood="lose"] .message { background: #dfe5f5; color: #2b3558; }
+[data-mood="win"] #player-hand .card { animation: hop .5s ease-in-out 3; }
+@keyframes hop { 50% { transform: translateY(-14px); } }
+
+.actions { display: flex; gap: 12px; }
+.big {
+  flex: 1;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 18px;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.go { background: var(--go); box-shadow: 0 5px var(--go-edge); }
+.stop { background: var(--stop); box-shadow: 0 5px var(--stop-edge); }
+[data-mode="hard"] .go { color: #2b2000; }
+.big:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+
+.reset { align-self: center; min-height: 40px; padding: 0 12px; border: 0; background: none; text-decoration: underline; font-size: .92rem; }
+
+.credits { text-align: center; font-size: .8rem; opacity: .85; }
+.credits a { color: inherit; }
+.coffee { white-space: nowrap; }
+.coffee img { height: 1.1em; width: auto; vertical-align: -.2em; margin-right: .25em; }
+
+@media (max-width: 560px) {
+  [data-mode="easy"] h1 { flex: 1 0 100%; text-align: center; }
+  .tools { flex: 1; justify-content: flex-end; }
+}
+
+dialog {
+  width: min(92vw, 480px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 22px;
+  border: 0;
+  border-radius: 22px;
+  background: #fffdf6;
+  color: #23344d;
+}
+dialog::backdrop { background: #0008; }
+dialog ul { padding-left: 1.2em; margin: 12px 0 18px; }
+dialog li + li { margin-top: 8px; }
+dialog form { display: flex; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .flipper, [data-mood="win"] #player-hand .card { animation: none; transition: none; }
+}
